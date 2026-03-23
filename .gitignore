@@ -1,3 +1,6 @@
 .env
+<<<<<<< HEAD
 __pycache__/
 *.pyc
+=======
+>>>>>>> 9ae3a6f18550f2f8b48604827a6c76cf32c9f59d
