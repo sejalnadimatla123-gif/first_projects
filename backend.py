@@ -1,0 +1,19 @@
+from fastapi import FastAPI
+from pydantic import BaseModel
+import google.generativeai as genai
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
+model = genai.GenerativeModel("gemini-2.5-flash")
+app = FastAPI()
+
+class TextInput(BaseModel):
+    text : str
+
+@app.post("/summarize")
+async def summarize_text(input : TextInput):
+    prompt = f"Summarize the following text clearly and concisely:\n\n{input.text}"
+    response = model.generate_content(prompt)
+    return {"summary": response.text} 
